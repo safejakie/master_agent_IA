@@ -1,0 +1,273 @@
+/* ── GÉNÉRAL ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f2f8;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: #1a1a2e;
+  color: white;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+header h1 { font-size: 1.6rem; color: #ff6b9d; }
+header .sous-titre { flex: 1; color: #aaa; font-size: 0.9rem; }
+
+/* ── BOUTONS ── */
+.btn-principal {
+  background: #ff6b9d;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.btn-principal:hover { background: #e0527f; }
+
+.btn-annuler {
+  background: #eee;
+  color: #333;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-annuler:hover { background: #ddd; }
+
+/* ── GRILLE MULTITÂCHE ── */
+.grille-taches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 28px 32px;
+}
+
+/* ── CARTE TÂCHE ── */
+.carte-tache {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  border-top: 4px solid #ff6b9d;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.carte-tache:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.carte-tache.terminee { opacity: 0.5; border-top-color: #aaa; }
+.carte-tache.haute { border-top-color: #ff4d6d; }
+.carte-tache.moyenne { border-top-color: #ffd93d; }
+.carte-tache.basse { border-top-color: #6bcb77; }
+
+.carte-titre {
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #1a1a2e;
+}
+
+.carte-titre:hover { color: #ff6b9d; }
+
+.carte-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: #f0f0f8;
+  color: #555;
+}
+
+.carte-date {
+  font-size: 0.8rem;
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carte-date.bientot { color: #ff6b9d; font-weight: bold; }
+
+/* Barre de progression des étapes */
+.barre-wrap {
+  background: #f0f0f8;
+  border-radius: 100px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.barre-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b9d, #c77dff);
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+.carte-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-small {
+  flex: 1;
+  padding: 7px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.btn-voir { background: #f0f0f8; color: #555; }
+.btn-voir:hover { background: #e0e0f0; }
+.btn-cocher { background: #6bcb7720; color: #3a8a45; }
+.btn-cocher:hover { background: #6bcb7740; }
+.btn-suppr { background: #ff4d6d20; color: #cc2244; }
+.btn-suppr:hover { background: #ff4d6d40; }
+
+/* Chargement IA */
+.carte-chargement {
+  border-top-color: #c77dff;
+  animation: pulse 1.5s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ── MODAL ── */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+
+.modal.cacher { display: none; }
+
+.modal-contenu {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  width: 420px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-contenu.large { width: 560px; }
+
+.modal-contenu h3 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  color: #1a1a2e;
+}
+
+.modal-contenu label {
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+}
+
+.modal-contenu input,
+.modal-contenu select {
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+.modal-contenu input:focus,
+.modal-contenu select:focus { border-color: #ff6b9d; }
+
+.boutons-modal {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ── ÉTAPES ── */
+.etapes-liste { display: flex; flex-direction: column; gap: 10px; }
+
+.etape {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid #eee;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.etape.faite {
+  background: #f6fff6;
+  border-color: #6bcb77;
+  opacity: 0.7;
+}
+
+.etape.faite .etape-texte { text-decoration: line-through; color: #aaa; }
+
+.etape-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: #ff6b9d;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.etape.faite .etape-num { background: #6bcb77; }
+
+.etape-texte { flex: 1; font-size: 0.9rem; line-height: 1.5; }
+
+/* ── ÉTAT VIDE ── */
+.etat-vide {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #aaa;
+}
+
+.etat-vide .emoji { font-size: 3rem; margin-bottom: 12px; }
